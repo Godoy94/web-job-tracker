@@ -2,11 +2,13 @@
 
 Quadro de vagas de TI e rastreador de candidaturas. A mesma aplicação está implementada três vezes, com o mesmo visual e as mesmas funções:
 
-- [`angular/`](angular/) — Angular 22, componentes standalone, Signals e Reactive Forms
+- [`angular/`](angular/) — Angular 22.3, componentes standalone, Signals e Reactive Forms
 - [`react/`](react/) — Vite, React 19, TypeScript e React Router
-- [`vue/`](vue/) — Vite, Vue 3, TypeScript, Vue Router e Pinia
+- [`vue/`](vue/) — Vite, Vue 3.5, TypeScript, Vue Router e Pinia
 
 As três usam Tailwind CSS. A interface está em português do Brasil.
+
+![Trilho: lista de vagas de TI com busca e filtros](docs/screenshot.png)
 
 ## O que dá para fazer
 
@@ -51,7 +53,7 @@ Tema escuro, na versão Angular:
 
 ## Como rodar
 
-É preciso Node.js 22. Em cada pasta, `npm install`, `npm test` e o servidor de desenvolvimento. Os três podem ficar no ar ao mesmo tempo.
+É preciso Node.js 22 (o CI roda no Node 22). Em cada pasta, `npm install`, `npm run lint`, `npm test` e o servidor de desenvolvimento. Os três podem ficar no ar ao mesmo tempo.
 
 ### Angular
 
@@ -96,7 +98,7 @@ Os testes de domínio exercitam o filtro (texto, acento, modelo, senioridade e t
 
 A consulta à Remotive entra com uma resposta fixa, ou com uma falha de propósito, para o resultado não depender da rede. Os três estados aparecem: carregando, resposta e erro.
 
-No GitHub Actions, o workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) faz o mesmo nas três pastas: instala com `npm ci`, roda o lint quando a pasta tem esse script, gera o build e executa os testes. O lint automatizado está na versão React (`npm run lint`). O build do Vue também checa os tipos.
+No GitHub Actions, o workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) faz o mesmo nas três pastas, no Node 22: instala com `npm ci`, roda o lint com oxlint (`npm run lint`), gera o build e executa os testes. O build do Vue também checa os tipos.
 
 ## Deploy na Vercel
 
